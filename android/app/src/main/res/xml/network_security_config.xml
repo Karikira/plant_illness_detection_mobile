@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Network Security Configuration for the Plant Illness Detector app.
+Defines which domains can be accessed and how.
+
+For development: Allow cleartext (HTTP) traffic to localhost
+For production: Only allow HTTPS traffic
+-->
+<network-security-config>
+    <!-- Default policy for all domains not specified -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">yourdomain.com</domain>
+        <domain includeSubdomains="true">api.yourdomain.com</domain>
+    </domain-config>
+
+    <!-- Development: Allow localhost HTTP for testing -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+    </domain-config>
+
+    <!-- Firebase -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">firebaseio.com</domain>
+        <domain includeSubdomains="true">firebasedatabase.app</domain>
+        <domain includeSubdomains="true">firebaseapp.com</domain>
+        <domain includeSubdomains="true">firebasestorage.googleapis.com</domain>
+        <domain includeSubdomains="true">identitytoolkit.googleapis.com</domain>
+    </domain-config>
+
+    <!-- Google Services -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">googleapis.com</domain>
+        <domain includeSubdomains="true">gstatic.com</domain>
+    </domain-config>
+
+    <!-- Certificate pinning (optional, for high security) -->
+    <!-- Uncomment and update with your certificate hashes if needed
+    <domain-config>
+        <domain includeSubdomains="true">api.yourdomain.com</domain>
+        <pin-set expiration="2025-12-31">
+            <pin digest="SHA-256">YOUR_CERT_HASH_HERE</pin>
+        </pin-set>
+    </domain-config>
+    -->
+</network-security-config>
