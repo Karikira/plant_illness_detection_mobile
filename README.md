@@ -7,7 +7,6 @@ AI-powered mobile application for detecting plant illnesses with real-time camer
 - ✅ **Firebase Authentication**
   - Email/Password sign-in
   - Google Sign-In
-  - Apple Sign-In (iOS)
   
 - ✅ **Plant Detection**
   - Real-time camera capture with preview
