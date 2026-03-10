@@ -3,119 +3,98 @@ import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:intl/intl.dart';
 import '../../providers/auth_provider.dart';
-import '../../services/firestore_service.dart';
+import '../../providers/history_provider.dart';
 import '../../models/detection_model.dart';
 import '../../utils/app_theme.dart';
 import '../detection/detection_result_screen.dart';
-import '../../services/api_service.dart';
 
-// helper used when Firestore doesn't return any entries
-Future<List<DetectionModel>> _fetchApiHistory(String userId) async {
-  try {
-    final raw = await ApiService().getPredictionHistory();
-    return raw.map((item) {
-      // each `item` is expected to be a map similar to docs
-      final map = item is Map ? Map<String, dynamic>.from(item) : <String, dynamic>{};
-      return DetectionModel.fromApiResponse(
-        userId: userId,
-        imageUrl: map['image_url'] ?? '',
-        apiResponse: map,
-      );
-    }).toList();
-  } catch (e) {
-    // bubble error up to caller
-    rethrow;
-  }
-}
-
-class HistoryScreen extends StatelessWidget {
+class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final authProvider = Provider.of<AuthProvider>(context);
+  State<HistoryScreen> createState() => _HistoryScreenState();
+}
+
+class _HistoryScreenState extends State<HistoryScreen> {
+  late Future<void> _initialFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _initialFuture = _syncAndLoad();
+  }
+
+  Future<void> _syncAndLoad() async {
+    final authProvider = Provider.of<AuthProvider>(context, listen: false);
+    final historyProv = Provider.of<HistoryProvider>(context, listen: false);
     final userId = authProvider.firebaseUser?.uid;
-
-    if (userId == null) {
-      return const Scaffold(
-        body: Center(child: Text('Please log in')),
-      );
+    if (userId != null) {
+      await historyProv.loadUserHistory(userId); // includes web sync
     }
+  }
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Detection History'),
-      ),
-      body: StreamBuilder<List<DetectionModel>>(
-        stream: FirestoreService().streamUserDetections(userId),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          if (snapshot.hasError) {
-            return Center(child: Text('Error: ${snapshot.error}'));
-          }
-
-          final detections = snapshot.data ?? [];
-
-          if (detections.isEmpty) {
-            // fallback to API history if Firestore is empty
-            return FutureBuilder<List<DetectionModel>>(
-              future: _fetchApiHistory(userId),
-              builder: (context, apiSnapshot) {
-                if (apiSnapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (apiSnapshot.hasError) {
-                  return Center(child: Text('Error: ${apiSnapshot.error}'));
-                }
-                final apiList = apiSnapshot.data ?? [];
-                if (apiList.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.history,
-                          size: 80,
-                          color: AppTheme.textSecondary.withOpacity(0.3),
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          'No detections yet',
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: AppTheme.textSecondary.withOpacity(0.6),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        const Text('Start by detecting your first plant!'),
-                      ],
-                    ),
-                  );
-                }
-                return ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: apiList.length,
-                  itemBuilder: (context, index) {
-                    return _HistoryCard(detection: apiList[index]);
-                  },
-                );
-              },
-            );
-          }
-
-          return ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: detections.length,
-            itemBuilder: (context, index) {
-              final detection = detections[index];
-              return _HistoryCard(detection: detection);
-            },
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _initialFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
           );
-        },
-      ),
+        }
+
+        final authProvider = Provider.of<AuthProvider>(context);
+        final historyProv = Provider.of<HistoryProvider>(context);
+        final userId = authProvider.firebaseUser?.uid;
+
+        if (userId == null) {
+          return const Scaffold(
+            body: Center(child: Text('Please log in')),
+          );
+        }
+
+        return Scaffold(
+          appBar: AppBar(title: const Text('Detection History')),
+          body: historyProv.isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : historyProv.errorMessage != null
+                  ? Center(child: Text('Error: ${historyProv.errorMessage}'))
+                  : historyProv.filteredDetections.isEmpty
+                      ? Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.history,
+                                size: 80,
+                                color: AppTheme.textSecondary.withValues(alpha: 0.3),
+                              ),
+                              const SizedBox(height: 16),
+                              Text(
+                                'No detections yet',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  color:
+                                      AppTheme.textSecondary.withValues(alpha: 0.6),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              const Text('Start by detecting your first plant!'),
+                            ],
+                          ),
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.all(16),
+                          itemCount: historyProv.filteredDetections.length,
+                          itemBuilder: (context, index) {
+                            final detection =
+                                historyProv.filteredDetections[index];
+                            return _HistoryCard(detection: detection);
+                          },
+                        ),
+        );
+      },
     );
   }
 }
@@ -181,7 +160,7 @@ class _HistoryCard extends StatelessWidget {
                       detection.illness,
                       style: TextStyle(
                         fontSize: 14,
-                        color: AppTheme.errorRed.withOpacity(0.8),
+                        color: AppTheme.errorRed.withValues(alpha: 0.8),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -191,7 +170,7 @@ class _HistoryCard extends StatelessWidget {
                       DateFormat('MMM dd, yyyy').format(detection.createdAt),
                       style: TextStyle(
                         fontSize: 12,
-                        color: AppTheme.textSecondary.withOpacity(0.6),
+                        color: AppTheme.textSecondary.withValues(alpha: 0.6),
                       ),
                     ),
                   ],

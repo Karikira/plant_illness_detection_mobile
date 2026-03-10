@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../models/detection_model.dart';
 import '../services/firestore_service.dart';
+import '../services/api_service.dart';
 
 class HistoryProvider with ChangeNotifier {
   final FirestoreService _firestoreService = FirestoreService();
@@ -65,8 +66,16 @@ class HistoryProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  /// Load all detections for a user
-  Future<void> loadUserHistory(String userId) async {
+  /// Load all detections for a user.
+  ///
+  /// If [syncWeb] is true (default) we will first pull the history from the
+  /// web backend and merge any missing entries into Firestore before loading
+  /// the local collection.  This keeps mobile and web history in sync.
+  Future<void> loadUserHistory(String userId, {bool syncWeb = true}) async {
+    if (syncWeb) {
+      await syncWithWeb(userId);
+    }
+
     try {
       _setLoading(true);
       _setError(null);
@@ -78,6 +87,34 @@ class HistoryProvider with ChangeNotifier {
     } catch (e) {
       _setError('Failed to load history: $e');
       _setLoading(false);
+    }
+  }
+
+  /// Fetch history list from web API and insert any records not already
+  /// present in Firestore.  Does not clear existing data; duplicates are
+  /// detected by comparing the raw API JSON.
+  Future<void> syncWithWeb(String userId) async {
+    try {
+      final rawList = await ApiService().getPredictionHistory();
+      for (var item in rawList) {
+        final map = item is Map ? Map<String, dynamic>.from(item) : <String, dynamic>{};
+        final detection = DetectionModel.fromApiResponse(
+          userId: userId,
+          imageUrl: map['image_url'] ?? '',
+          apiResponse: map,
+        );
+        bool exists = _allDetections.any((d) =>
+            mapEquals(d.aiResultJson, detection.aiResultJson));
+        if (!exists) {
+          await _firestoreService.createDetection(detection);
+        }
+      }
+      // reload local list after syncing
+      _allDetections = await _firestoreService.getUserDetections(userId);
+      _detectionCount = _allDetections.length;
+      _applyFilters();
+    } catch (e) {
+      if (kDebugMode) debugPrint('History sync failed: $e');
     }
   }
 
