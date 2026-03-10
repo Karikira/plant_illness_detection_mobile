@@ -121,15 +121,26 @@ class AuthProvider with ChangeNotifier {
         password: password,
       );
 
-      // verify credentials with backend as well
+      // verify credentials with backend as well; if the server is down
+      // or unreachable we don't want to fail the whole login flow – the
+      // user is already authenticated by Firebase.  Only treat real errors
+      // as fatal.
       try {
         await ApiService().loginUser(email: email, password: password);
       } catch (e) {
-        // backend login failed – undo firebase sign-in so state stays clean
-        await _auth.signOut();
-        _setLoading(false);
-        _setError('API login failed: $e');
-        return false;
+        final msg = e.toString();
+        // common Dio timeout/network messages that we can ignore
+        if (msg.contains('connection timeout') || msg.contains('Network error') ||
+            msg.contains('SocketException')) {
+          // silently swallow; backend may simply be offline during dev
+          if (kDebugMode) debugPrint('API login skipped: $e');
+        } else {
+          // other errors (bad credentials etc.) should roll back auth state
+          await _auth.signOut();
+          _setLoading(false);
+          _setError('API login failed: $e');
+          return false;
+        }
       }
 
       _setLoading(false);

@@ -51,6 +51,26 @@ class DetectionProvider with ChangeNotifier {
         throw Exception('Failed to upload image to storage');
       }
 
+      // optionally send record to web backend so its database stays
+      // in sync with our Firebase copy.  most backends will expect a
+      // simple JSON object with at least `user_id`, `disease_name`,
+      // `confidence` and `image_url`; adjust as needed.
+      try {
+        await _apiService.submitPrediction({
+          'user_id': userId,
+          'plant_name': plantName,
+          'disease_name': apiResult['result']['disease_name'] ?? '',
+          'treatment': apiResult['result']['treatment'] ?? '',
+          'confidence': apiResult['result']['confidence'] ?? 0.0,
+          'image_url': imageUrl,
+          'raw': apiResult,
+        });
+      } catch (e) {
+        // ignore failure – backend history is nice to have but shouldn't
+        // stop the detection flow.
+        if (kDebugMode) debugPrint('Warning: failed to submit prediction: $e');
+      }
+
       // Create detection model
       DetectionModel detection = DetectionModel(
         detectionId: '', // Firestore will generate this

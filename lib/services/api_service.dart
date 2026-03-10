@@ -167,6 +167,19 @@ class ApiService {
     }
   }
 
+  /// Send a new prediction record to the backend.
+  ///
+  /// The map should contain whatever fields your web service expects
+  /// (e.g. `user_id`, `disease_name`, `confidence`, `image_url`, etc.).
+  /// This is invoked after a successful detection so the web DB stays in
+  /// sync with the mobile copy.
+  Future<void> submitPrediction(Map<String, dynamic> record) async {
+    Response response = await _dio.post(_kHistoryPath, data: record);
+    if (response.statusCode != 200 && response.statusCode != 201) {
+      throw Exception('Failed to submit prediction: ${response.statusCode}');
+    }
+  }
+
   /// Internal helper that maps whatever the backend returned into the shape
   /// our models expect.  The server may send `disease_name` instead of
   /// `illness`, or wrap the result in additional keys; this guarantees the
