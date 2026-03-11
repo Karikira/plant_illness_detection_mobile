@@ -7,9 +7,9 @@ class DetectionProcessingScreen extends StatefulWidget {
   final File imageFile;
   
   const DetectionProcessingScreen({
-    Key? key,
+    super.key,
     required this.imageFile,
-  }) : super(key: key);
+  });
 
   @override
   State<DetectionProcessingScreen> createState() => _DetectionProcessingScreenState();
@@ -29,7 +29,7 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
   Future<void> _processImage() async {
     try {
       // Simulate AI processing with mock data
-      await Future.delayed(Duration(seconds: 3));
+      await Future.delayed(const Duration(seconds: 3));
       
       // Mock detection result
       final mockResult = {
@@ -72,7 +72,7 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Detection Results'),
+        title: const Text('Detection Results'),
         backgroundColor: Colors.green[600],
       ),
       body: _isProcessing
@@ -89,12 +89,12 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           CircularProgressIndicator(color: Colors.green[600]),
-          SizedBox(height: 24),
-          Text(
+          const SizedBox(height: 24),
+          const Text(
             'Analyzing plant...',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Text(
             'This may take a few seconds',
             style: TextStyle(fontSize: 14, color: Colors.grey[600]),
@@ -109,25 +109,25 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.error_outline, size: 80, color: Colors.red),
-          SizedBox(height: 16),
-          Text(
+          const Icon(Icons.error_outline, size: 80, color: Colors.red),
+          const SizedBox(height: 16),
+          const Text(
             'Detection Failed',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 40),
+            padding: const EdgeInsets.symmetric(horizontal: 40),
             child: Text(
               _error ?? 'Unknown error',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey[600]),
             ),
           ),
-          SizedBox(height: 24),
+          const SizedBox(height: 24),
           ElevatedButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Try Again'),
+            child: const Text('Try Again'),
           ),
         ],
       ),
@@ -151,11 +151,11 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
             ),
           ),
           
-          SizedBox(height: 24),
+          const SizedBox(height: 24),
           
           // Plant Info
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -166,7 +166,7 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
                   color: Colors.green,
                 ),
                 
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 
                 _buildInfoCard(
                   icon: Icons.bug_report,
@@ -175,7 +175,7 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
                   color: Colors.red,
                 ),
                 
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 
                 _buildInfoCard(
                   icon: Icons.medical_services,
@@ -184,7 +184,7 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
                   color: Colors.blue,
                 ),
                 
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 
                 _buildInfoCard(
                   icon: Icons.shield,
@@ -193,7 +193,7 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
                   color: Colors.orange,
                 ),
                 
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
                 
                 // Back Button
                 ElevatedButton(
@@ -202,15 +202,15 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.green[600],
-                    minimumSize: Size(double.infinity, 48),
+                    minimumSize: const Size(double.infinity, 48),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: Text('Back to Home'),
+                  child: const Text('Back to Home'),
                 ),
                 
-                SizedBox(height: 40),
+                const SizedBox(height: 40),
               ],
             ),
           ),
@@ -226,15 +226,15 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
     required Color color,
   }) {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
-            offset: Offset(0, 2),
+            offset: const Offset(0, 2),
           ),
         ],
       ),
@@ -247,12 +247,12 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(icon, color: color, size: 24),
               ),
-              SizedBox(width: 12),
+              const SizedBox(width: 12),
               Text(
                 title,
                 style: TextStyle(
@@ -263,7 +263,7 @@ class _DetectionProcessingScreenState extends State<DetectionProcessingScreen> {
               ),
             ],
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           Text(
             content,
             style: TextStyle(

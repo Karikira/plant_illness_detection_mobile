@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:path/path.dart' as path;
 
@@ -25,7 +26,7 @@ class StorageService {
       
       return downloadUrl;
     } catch (e) {
-      print('Error uploading image: $e');
+      debugPrint('Error uploading image: $e');
       return null;
     }
   }
@@ -37,7 +38,7 @@ class StorageService {
       await ref.delete();
       return true;
     } catch (e) {
-      print('Error deleting image: $e');
+      debugPrint('Error deleting image: $e');
       return false;
     }
   }
@@ -56,7 +57,7 @@ class StorageService {
       
       return urls;
     } catch (e) {
-      print('Error getting user images: $e');
+      debugPrint('Error getting user images: $e');
       return [];
     }
   }

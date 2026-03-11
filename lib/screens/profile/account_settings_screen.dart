@@ -4,7 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 
 class AccountSettingsScreen extends StatefulWidget {
-  const AccountSettingsScreen({Key? key}) : super(key: key);
+  const AccountSettingsScreen({super.key});
 
   @override
   State<AccountSettingsScreen> createState() => _AccountSettingsScreenState();
@@ -38,11 +38,11 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Account Settings'),
+        title: const Text('Account Settings'),
         backgroundColor: Colors.green[600],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -84,7 +84,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                           shape: BoxShape.circle,
                           border: Border.all(color: Colors.white, width: 2),
                         ),
-                        child: Icon(
+                        child: const Icon(
                           Icons.camera_alt,
                           color: Colors.white,
                           size: 18,
@@ -96,7 +96,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
               ),
             ),
             
-            SizedBox(height: 32),
+            const SizedBox(height: 32),
             
             // Edit Profile Section
             Text(
@@ -107,27 +107,27 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                 color: Colors.grey[800],
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             
             TextField(
               controller: _nameController,
               decoration: InputDecoration(
                 labelText: 'Name',
-                prefixIcon: Icon(Icons.person),
+                prefixIcon: const Icon(Icons.person),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),
             
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             
             TextField(
               readOnly: true,
               decoration: InputDecoration(
                 labelText: 'Email',
                 hintText: user?.email,
-                prefixIcon: Icon(Icons.email),
+                prefixIcon: const Icon(Icons.email),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -135,25 +135,25 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
               ),
             ),
             
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             
             ElevatedButton(
               onPressed: _updateProfile,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green[600],
-                minimumSize: Size(double.infinity, 48),
+                minimumSize: const Size(double.infinity, 48),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: Text('Update Profile'),
+              child: const Text('Update Profile'),
             ),
             
-            SizedBox(height: 32),
+            const SizedBox(height: 32),
             
-            Divider(),
+            const Divider(),
             
-            SizedBox(height: 32),
+            const SizedBox(height: 32),
             
             // Change Password Section
             Text(
@@ -164,63 +164,63 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                 color: Colors.grey[800],
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             
             TextField(
               controller: _currentPasswordController,
               obscureText: true,
               decoration: InputDecoration(
                 labelText: 'Current Password',
-                prefixIcon: Icon(Icons.lock),
+                prefixIcon: const Icon(Icons.lock),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),
             
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             
             TextField(
               controller: _newPasswordController,
               obscureText: true,
               decoration: InputDecoration(
                 labelText: 'New Password',
-                prefixIcon: Icon(Icons.lock_outline),
+                prefixIcon: const Icon(Icons.lock_outline),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),
             
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             
             TextField(
               controller: _confirmPasswordController,
               obscureText: true,
               decoration: InputDecoration(
                 labelText: 'Confirm New Password',
-                prefixIcon: Icon(Icons.lock_outline),
+                prefixIcon: const Icon(Icons.lock_outline),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),
             
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             
             ElevatedButton(
               onPressed: _changePassword,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.orange[600],
-                minimumSize: Size(double.infinity, 48),
+                minimumSize: const Size(double.infinity, 48),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: Text('Change Password'),
+              child: const Text('Change Password'),
             ),
             
-            SizedBox(height: 40),
+            const SizedBox(height: 40),
           ],
         ),
       ),
@@ -233,28 +233,30 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
     final XFile? image = await showDialog<XFile?>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Choose Image Source'),
+        title: const Text('Choose Image Source'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: Icon(Icons.camera_alt),
-              title: Text('Camera'),
+              leading: const Icon(Icons.camera_alt),
+              title: const Text('Camera'),
               onTap: () async {
-                final XFile? photo = await picker.pickImage(
-                  source: ImageSource.camera,
-                );
-                Navigator.pop(context, photo);
+                 final ctx = context;
+                 final XFile? photo = await picker.pickImage(
+                   source: ImageSource.camera,
+                 );
+                 if (!ctx.mounted) return;                  Navigator.pop(ctx, photo);
               },
             ),
             ListTile(
-              leading: Icon(Icons.photo_library),
-              title: Text('Gallery'),
+              leading: const Icon(Icons.photo_library),
+              title: const Text('Gallery'),
               onTap: () async {
-                final XFile? photo = await picker.pickImage(
-                  source: ImageSource.gallery,
-                );
-                Navigator.pop(context, photo);
+                 final ctx = context;
+                 final XFile? photo = await picker.pickImage(
+                   source: ImageSource.gallery,
+                 );
+                 if (!ctx.mounted) return;                  Navigator.pop(ctx, photo);
               },
             ),
           ],
@@ -267,9 +269,11 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
         _selectedImage = File(image.path);
       });
       
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Profile picture updated!')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Profile picture updated!')),
+        );
+      }
     }
   }
   
@@ -278,26 +282,30 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
       await user?.updateDisplayName(_nameController.text);
       await user?.reload();
       
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Profile updated successfully!'),
-          backgroundColor: Colors.green,
-        ),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Profile updated successfully!'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error updating profile: $e'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error updating profile: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     }
   }
   
   Future<void> _changePassword() async {
     if (_newPasswordController.text != _confirmPasswordController.text) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           content: Text('Passwords do not match!'),
           backgroundColor: Colors.red,
         ),
@@ -307,7 +315,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
     
     if (_newPasswordController.text.length < 6) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           content: Text('Password must be at least 6 characters!'),
           backgroundColor: Colors.red,
         ),
@@ -332,19 +340,23 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
       _newPasswordController.clear();
       _confirmPasswordController.clear();
       
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Password changed successfully!'),
-          backgroundColor: Colors.green,
-        ),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Password changed successfully!'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error: ${e.toString()}'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: ${e.toString()}'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     }
   }
 }

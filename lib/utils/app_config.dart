@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 
 /// Environment configuration for different build flavors
 enum Environment { development, staging, production }
@@ -88,12 +89,12 @@ class AppConfig {
   /// Print environment info (for development)
   static void printInfo() {
     if (isDebug) {
-      print('=== App Configuration ===');
-      print('Environment: $environmentName');
-      print('API URL: $apiBaseUrl');
-      print('Firebase Project: $firebaseProjectId');
-      print('Version: $appVersion+$buildNumber');
-      print('========================');
+      debugPrint('=== App Configuration ===');
+      debugPrint('Environment: $environmentName');
+      debugPrint('API URL: $apiBaseUrl');
+      debugPrint('Firebase Project: $firebaseProjectId');
+      debugPrint('Version: $appVersion+$buildNumber');
+      debugPrint('========================');
     }
   }
 }

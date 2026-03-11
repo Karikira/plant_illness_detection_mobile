@@ -7,7 +7,7 @@ import '../camera/camera_options_screen.dart';
 import '../notifications/notifications_screen.dart';
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({Key? key}) : super(key: key);
+  const MainScreen({super.key});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -17,9 +17,9 @@ class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
   
   final List<Widget> _screens = [
-    HomeScreen(),
-    HistoryScreen(),
-    ProfileScreen(),
+    const HomeScreen(),
+    const HistoryScreen(),
+    const ProfileScreen(),
   ];
 
   @override
@@ -33,7 +33,7 @@ class _MainScreenState extends State<MainScreen> {
         title: Row(
           children: [
             Icon(Icons.eco, color: Colors.green[600], size: 28),
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
             Text(
               'Plant Detector',
               style: TextStyle(
@@ -47,7 +47,7 @@ class _MainScreenState extends State<MainScreen> {
         actions: [
           // User Avatar
           Padding(
-            padding: EdgeInsets.only(right: 8),
+            padding: const EdgeInsets.only(right: 8),
             child: CircleAvatar(
               backgroundColor: Colors.green[100],
               child: Text(
@@ -73,12 +73,12 @@ class _MainScreenState extends State<MainScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => NotificationsScreen(),
+                  builder: (context) => const NotificationsScreen(),
                 ),
               );
             },
           ),
-          SizedBox(width: 8),
+          const SizedBox(width: 8),
         ],
       ),
       body: _screens[_currentIndex],
@@ -89,23 +89,23 @@ class _MainScreenState extends State<MainScreen> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => CameraOptionsScreen(),
+              builder: (context) => const CameraOptionsScreen(),
             ),
           );
         },
         backgroundColor: Colors.green[600],
-        child: Icon(Icons.camera_alt, size: 28),
         elevation: 6,
+        child: const Icon(Icons.camera_alt, size: 28),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       
       // Bottom Navigation Bar
       bottomNavigationBar: BottomAppBar(
-        shape: CircularNotchedRectangle(),
+        shape: const CircularNotchedRectangle(),
         notchMargin: 8,
         color: Colors.white,
         elevation: 8,
-        child: Container(
+        child: SizedBox(
           height: 60,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -121,7 +121,7 @@ class _MainScreenState extends State<MainScreen> {
               ),
               
               // Spacer for floating button
-              SizedBox(width: 80),
+              const SizedBox(width: 80),
               
               // History
               Expanded(
@@ -171,7 +171,7 @@ class _MainScreenState extends State<MainScreen> {
             color: isActive ? Colors.green[600] : Colors.grey[400],
             size: 26,
           ),
-          SizedBox(height: 4),
+          const SizedBox(height: 4),
           Text(
             label,
             style: TextStyle(

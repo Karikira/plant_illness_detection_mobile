@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
 class NotificationsScreen extends StatelessWidget {
-  const NotificationsScreen({Key? key}) : super(key: key);
+  const NotificationsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Notifications'),
+        title: const Text('Notifications'),
         backgroundColor: Colors.green[600],
       ),
       body: Center(
@@ -19,7 +19,7 @@ class NotificationsScreen extends StatelessWidget {
               size: 100,
               color: Colors.grey[300],
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             Text(
               'No Notifications',
               style: TextStyle(
@@ -28,7 +28,7 @@ class NotificationsScreen extends StatelessWidget {
                 color: Colors.grey[700],
               ),
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Text(
               'You\'re all caught up!',
               style: TextStyle(
@@ -36,7 +36,7 @@ class NotificationsScreen extends StatelessWidget {
                 color: Colors.grey[500],
               ),
             ),
-            SizedBox(height: 32),
+            const SizedBox(height: 32),
             Text(
               'Notifications will appear here',
               style: TextStyle(

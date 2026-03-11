@@ -156,8 +156,11 @@ class ProfileScreen extends StatelessWidget {
                   );
                   
                   if (confirm == true) {
+                    if (!context.mounted) return;
+                    final ctx = context;
                     await context.read<app.AuthProvider>().signOut();
-                    Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+                    if (!ctx.mounted) return;
+                    Navigator.of(ctx).pushNamedAndRemoveUntil('/', (route) => false);
                   }
                 },
                 style: ElevatedButton.styleFrom(

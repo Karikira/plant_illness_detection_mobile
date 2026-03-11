@@ -46,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
         }
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => MainScreen()), 
+          MaterialPageRoute(builder: (context) => const MainScreen()), 
         );
       } else if (mounted && authProvider.errorMessage != null) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -67,7 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (success && mounted) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => MainScreen()),  // NEW
+        MaterialPageRoute(builder: (context) => const MainScreen()),  // NEW
       );
     } else if (mounted && authProvider.errorMessage != null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -87,7 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (success && mounted) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => MainScreen()),  
+        MaterialPageRoute(builder: (context) => const MainScreen()),  
       );
     } else if (mounted && authProvider.errorMessage != null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -117,7 +117,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.primaryGreen.withOpacity(0.3),
+                        color: AppTheme.primaryGreen.withValues(alpha: 0.3),
                         blurRadius: 20,
                         spreadRadius: 2,
                       ),
@@ -144,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 'Sign in to continue your plant health journey',
                 style: TextStyle(
                   fontSize: 14,
-                  color: AppTheme.textSecondary.withOpacity(0.8),
+                  color: AppTheme.textSecondary.withValues(alpha: 0.8),
                 ),
               ),
               const SizedBox(height: 40),
@@ -262,7 +262,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Text(
                       'Or continue with',
                       style: TextStyle(
-                        color: AppTheme.textSecondary.withOpacity(0.6),
+                        color: AppTheme.textSecondary.withValues(alpha: 0.6),
                         fontSize: 12,
                       ),
                     ),
@@ -299,7 +299,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Text(
                     "Don't have an account? ",
                     style: TextStyle(
-                      color: AppTheme.textSecondary.withOpacity(0.8),
+                      color: AppTheme.textSecondary.withValues(alpha: 0.8),
                     ),
                   ),
                   TextButton(
@@ -346,7 +346,7 @@ class _SocialLoginButton extends StatelessWidget {
         color: AppTheme.cardColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: AppTheme.textSecondary.withOpacity(0.2),
+          color: AppTheme.textSecondary.withValues(alpha: 0.2),
         ),
       ),
       child: Material(

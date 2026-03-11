@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
 class HelpSupportScreen extends StatelessWidget {
-  const HelpSupportScreen({Key? key}) : super(key: key);
+  const HelpSupportScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Help & Support'),
+        title: const Text('Help & Support'),
         backgroundColor: Colors.green[600],
       ),
       body: ListView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         children: [
           _buildHelpCard(
             context,
@@ -22,7 +22,7 @@ class HelpSupportScreen extends StatelessWidget {
               _showFAQs(context);
             },
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           _buildHelpCard(
             context,
             icon: Icons.email,
@@ -33,13 +33,13 @@ class HelpSupportScreen extends StatelessWidget {
               showDialog(
                 context: context,
                 builder: (context) => AlertDialog(
-                  title: Text('Contact Us'),
+                  title: const Text('Contact Us'),
                   content: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Email us at:'),
-                      SizedBox(height: 8),
+                      const Text('Email us at:'),
+                      const SizedBox(height: 8),
                       SelectableText(
                         'support@plantdetector.com',
                         style: TextStyle(
@@ -52,14 +52,14 @@ class HelpSupportScreen extends StatelessWidget {
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: Text('Close'),
+                      child: const Text('Close'),
                     ),
                   ],
                 ),
               );
             },
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           _buildHelpCard(
             context,
             icon: Icons.book,
@@ -69,7 +69,7 @@ class HelpSupportScreen extends StatelessWidget {
               _showUserGuide(context);
             },
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           _buildHelpCard(
             context,
             icon: Icons.bug_report,
@@ -95,15 +95,15 @@ class HelpSupportScreen extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 10,
-              offset: Offset(0, 2),
+              offset: const Offset(0, 2),
             ),
           ],
         ),
@@ -118,7 +118,7 @@ class HelpSupportScreen extends StatelessWidget {
               ),
               child: Icon(icon, color: Colors.green[600]),
             ),
-            SizedBox(width: 16),
+            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,7 +131,7 @@ class HelpSupportScreen extends StatelessWidget {
                       color: Colors.grey[800],
                     ),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
                     subtitle,
                     style: TextStyle(
@@ -153,8 +153,8 @@ class HelpSupportScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('FAQs'),
-        content: SingleChildScrollView(
+        title: const Text('FAQs'),
+        content: const SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -182,7 +182,7 @@ class HelpSupportScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Close'),
+            child: const Text('Close'),
           ),
         ],
       ),
@@ -193,8 +193,8 @@ class HelpSupportScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('User Guide'),
-        content: SingleChildScrollView(
+        title: const Text('User Guide'),
+        content: const SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -214,7 +214,7 @@ class HelpSupportScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Got it'),
+            child: const Text('Got it'),
           ),
         ],
       ),
@@ -222,16 +222,16 @@ class HelpSupportScreen extends StatelessWidget {
   }
   
   void _showReportBugDialog(BuildContext context) {
-    final TextEditingController _controller = TextEditingController();
+    final TextEditingController controller = TextEditingController();
     
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Report a Bug'),
+        title: const Text('Report a Bug'),
         content: TextField(
-          controller: _controller,
+          controller: controller,
           maxLines: 5,
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
             hintText: 'Describe the issue you encountered...',
             border: OutlineInputBorder(),
           ),
@@ -239,16 +239,16 @@ class HelpSupportScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Cancel'),
+            child: const Text('Cancel'),
           ),
           ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Thank you for your feedback!')),
+                const SnackBar(content: Text('Thank you for your feedback!')),
               );
             },
-            child: Text('Submit'),
+            child: const Text('Submit'),
           ),
         ],
       ),

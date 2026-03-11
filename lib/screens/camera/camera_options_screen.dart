@@ -5,16 +5,16 @@ import 'camera_screen.dart';
 import '../detection/detection_processing_screen.dart';
 
 class CameraOptionsScreen extends StatelessWidget {
-  const CameraOptionsScreen({Key? key}) : super(key: key);
+  const CameraOptionsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black.withOpacity(0.5),
+      backgroundColor: Colors.black.withValues(alpha: 0.5),
       body: Center(
         child: Container(
-          margin: EdgeInsets.all(40),
-          padding: EdgeInsets.all(24),
+          margin: const EdgeInsets.all(40),
+          padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(20),
@@ -27,7 +27,7 @@ class CameraOptionsScreen extends StatelessWidget {
                 size: 64,
                 color: Colors.green[600],
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               Text(
                 'Choose Image Source',
                 style: TextStyle(
@@ -36,7 +36,7 @@ class CameraOptionsScreen extends StatelessWidget {
                   color: Colors.grey[800],
                 ),
               ),
-              SizedBox(height: 24),
+              const SizedBox(height: 24),
               
               // Camera Option
               _buildOptionButton(
@@ -45,16 +45,17 @@ class CameraOptionsScreen extends StatelessWidget {
                 label: 'Take Photo',
                 onTap: () async {
                   Navigator.pop(context);
+                  final ctx = context;
                   await Navigator.push(
-                    context,
+                    ctx,
                     MaterialPageRoute(
-                      builder: (context) => CameraScreen(),
+                      builder: (context) => const CameraScreen(),
                     ),
                   );
                 },
               ),
               
-              SizedBox(height: 12),
+              const SizedBox(height: 12),
               
               // Gallery Option
               _buildOptionButton(
@@ -63,15 +64,17 @@ class CameraOptionsScreen extends StatelessWidget {
                 label: 'Choose from Gallery',
                 onTap: () async {
                   Navigator.pop(context);
-                  
+
+                  final ctx = context;
                   final ImagePicker picker = ImagePicker();
                   final XFile? image = await picker.pickImage(
                     source: ImageSource.gallery,
                   );
-                  
+
+                  if (!ctx.mounted) return;
                   if (image != null) {
                     Navigator.push(
-                      context,
+                      ctx,
                       MaterialPageRoute(
                         builder: (context) => DetectionProcessingScreen(
                           imageFile: File(image.path),
@@ -82,7 +85,7 @@ class CameraOptionsScreen extends StatelessWidget {
                 },
               ),
               
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               
               // Cancel Button
               TextButton(
@@ -113,7 +116,7 @@ class CameraOptionsScreen extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: Container(
         width: double.infinity,
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           border: Border.all(color: Colors.green[200]!),
           borderRadius: BorderRadius.circular(12),
@@ -129,7 +132,7 @@ class CameraOptionsScreen extends StatelessWidget {
               ),
               child: Icon(icon, color: Colors.green[600]),
             ),
-            SizedBox(width: 16),
+            const SizedBox(width: 16),
             Text(
               label,
               style: TextStyle(

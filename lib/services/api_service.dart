@@ -35,7 +35,7 @@ class ApiService {
   static const String _kDetectionsPath = '/detections';
 
   /// Field name for the uploaded image (multipart form).
-  static const String IMAGE_FIELD_NAME = 'file';
+  static const String imageFieldName = 'file';
 
   /// Compute a default base URL based on the current platform.  You may
   /// still override it by passing `baseUrl` to the constructor or by
@@ -71,7 +71,7 @@ class ApiService {
     try {
       // prepare the multipart form data
       FormData formData = FormData.fromMap({
-        IMAGE_FIELD_NAME: await MultipartFile.fromFile(
+        imageFieldName: await MultipartFile.fromFile(
           imageFile.path,
           filename: imageFile.path.split(Platform.pathSeparator).last,
         ),

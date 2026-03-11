@@ -131,7 +131,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 'Join us and start detecting plant illnesses',
                 style: TextStyle(
                   fontSize: 14,
-                  color: AppTheme.textSecondary.withOpacity(0.8),
+                  color: AppTheme.textSecondary.withValues(alpha: 0.8),
                 ),
               ),
               const SizedBox(height: 40),
@@ -272,7 +272,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     child: Text(
                       'Or sign up with',
                       style: TextStyle(
-                        color: AppTheme.textSecondary.withOpacity(0.6),
+                        color: AppTheme.textSecondary.withValues(alpha: 0.6),
                         fontSize: 12,
                       ),
                     ),
@@ -309,7 +309,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   Text(
                     'Already have an account? ',
                     style: TextStyle(
-                      color: AppTheme.textSecondary.withOpacity(0.8),
+                      color: AppTheme.textSecondary.withValues(alpha: 0.8),
                     ),
                   ),
                   TextButton(
@@ -350,7 +350,7 @@ class _SocialSignupButton extends StatelessWidget {
         color: AppTheme.cardColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: AppTheme.textSecondary.withOpacity(0.2),
+          color: AppTheme.textSecondary.withValues(alpha: 0.2),
         ),
       ),
       child: Material(

@@ -34,9 +34,9 @@ class AppTheme {
       primary: primaryGreen,
       secondary: secondaryGreen,
       error: errorRed,
-      background: backgroundColor,
+      surface: backgroundColor,  // 'background' deprecated in favor of 'surface'
     ),
-    scaffoldBackgroundColor: backgroundColor,
+    scaffoldBackgroundColor: backgroundColor,  // uses surface color
     fontFamily: 'Poppins',
     
     appBarTheme: const AppBarTheme(
@@ -88,7 +88,7 @@ class AppTheme {
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       hintStyle: TextStyle(
-        color: textSecondary.withOpacity(0.6),
+        color: textSecondary.withValues(alpha: 0.6),
         fontSize: 14,
       ),
     ),

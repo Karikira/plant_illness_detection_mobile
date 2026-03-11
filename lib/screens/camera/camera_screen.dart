@@ -4,7 +4,7 @@ import 'dart:io';
 import '../detection/detection_processing_screen.dart';
 
 class CameraScreen extends StatefulWidget {
-  const CameraScreen({Key? key}) : super(key: key);
+  const CameraScreen({super.key});
 
   @override
   State<CameraScreen> createState() => _CameraScreenState();
@@ -40,10 +40,12 @@ class _CameraScreenState extends State<CameraScreen> {
         }
       }
     } catch (e) {
-      print('Error initializing camera: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error accessing camera: $e')),
-      );
+      debugPrint('Error initializing camera: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error accessing camera: $e')),
+        );
+      }
     }
   }
 
@@ -77,10 +79,12 @@ class _CameraScreenState extends State<CameraScreen> {
         );
       }
     } catch (e) {
-      print('Error taking picture: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error taking picture: $e')),
-      );
+      debugPrint('Error taking picture: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error taking picture: $e')),
+        );
+      }
       setState(() {
         _isProcessing = false;
       });
@@ -99,7 +103,7 @@ class _CameraScreenState extends State<CameraScreen> {
               child: CameraPreview(_controller!),
             )
           else
-            Center(
+            const Center(
               child: CircularProgressIndicator(color: Colors.white),
             ),
           
@@ -110,13 +114,13 @@ class _CameraScreenState extends State<CameraScreen> {
             right: 0,
             child: SafeArea(
               child: Container(
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.black.withOpacity(0.7),
+                      Colors.black.withValues(alpha: 0.7),
                       Colors.transparent,
                     ],
                   ),
@@ -124,17 +128,17 @@ class _CameraScreenState extends State<CameraScreen> {
                 child: Row(
                   children: [
                     IconButton(
-                      icon: Icon(Icons.close, color: Colors.white, size: 28),
+                      icon: const Icon(Icons.close, color: Colors.white, size: 28),
                       onPressed: () => Navigator.pop(context),
                     ),
-                    Spacer(),
+                    const Spacer(),
                     Container(
-                      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         color: Colors.green[600],
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Row(
+                      child: const Row(
                         children: [
                           Icon(Icons.camera_alt, color: Colors.white, size: 16),
                           SizedBox(width: 6),
@@ -158,13 +162,13 @@ class _CameraScreenState extends State<CameraScreen> {
             right: 0,
             child: SafeArea(
               child: Container(
-                padding: EdgeInsets.all(32),
+                padding: const EdgeInsets.all(32),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
                     colors: [
-                      Colors.black.withOpacity(0.7),
+                      Colors.black.withValues(alpha: 0.7),
                       Colors.transparent,
                     ],
                   ),
@@ -182,7 +186,7 @@ class _CameraScreenState extends State<CameraScreen> {
                           border: Border.all(color: Colors.white, width: 4),
                         ),
                         child: _isProcessing
-                            ? Padding(
+                            ? const Padding(
                                 padding: EdgeInsets.all(20),
                                 child: CircularProgressIndicator(
                                   color: Colors.white,
@@ -190,7 +194,7 @@ class _CameraScreenState extends State<CameraScreen> {
                                 ),
                               )
                             : Container(
-                                margin: EdgeInsets.all(6),
+                                margin: const EdgeInsets.all(6),
                                 decoration: BoxDecoration(
                                   color: Colors.green[600],
                                   shape: BoxShape.circle,
@@ -198,10 +202,10 @@ class _CameraScreenState extends State<CameraScreen> {
                               ),
                       ),
                     ),
-                    SizedBox(height: 16),
+                    const SizedBox(height: 16),
                     Text(
                       _isProcessing ? 'Processing...' : 'Tap to capture',
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                       ),
