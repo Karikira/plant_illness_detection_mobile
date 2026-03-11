@@ -58,11 +58,11 @@ class DetectionProvider with ChangeNotifier {
       try {
         await _apiService.submitPrediction({
           'user_id': userId,
+          'image_url': imageUrl,
           'plant_name': plantName,
-          'disease_name': apiResult['result']['disease_name'] ?? '',
+          'illness': apiResult['result']['disease_name'] ?? '',
           'treatment': apiResult['result']['treatment'] ?? '',
           'confidence': apiResult['result']['confidence'] ?? 0.0,
-          'image_url': imageUrl,
           'raw': apiResult,
         });
       } catch (e) {

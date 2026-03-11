@@ -95,7 +95,7 @@ class HistoryProvider with ChangeNotifier {
   /// detected by comparing the raw API JSON.
   Future<void> syncWithWeb(String userId) async {
     try {
-      final rawList = await ApiService().getPredictionHistory();
+      final rawList = await ApiService().getPredictionHistory(userId);
       for (var item in rawList) {
         final map = item is Map ? Map<String, dynamic>.from(item) : <String, dynamic>{};
         final detection = DetectionModel.fromApiResponse(

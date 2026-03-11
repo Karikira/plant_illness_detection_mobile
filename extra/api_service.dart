@@ -91,10 +91,10 @@ class ApiService {
   }
 
   // ===== GET PREDICTION HISTORY =====
-  Future<List<dynamic>> getPredictionHistory() async {
+  Future<List<dynamic>> getPredictionHistory(String userId) async {
     try {
       final response = await http.get(
-        Uri.parse('$baseUrl/history'),
+        Uri.parse('$baseUrl/history/$userId'),
         headers: {'Content-Type': 'application/json'},
       );
 

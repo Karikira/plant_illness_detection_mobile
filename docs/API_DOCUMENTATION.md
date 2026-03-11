@@ -209,9 +209,10 @@ Future<Map<String, dynamic>> predictDisease(File imageFile) async {
 
 #### Get History
 ```dart
-Future<List<dynamic>> getPredictionHistory() async {
+Future<List<dynamic>> getPredictionHistory(String userId) async {
+  // Note: the backend expects the user ID as part of the path.
   final response = await http.get(
-    Uri.parse('http://localhost:8000/history'),
+    Uri.parse('http://localhost:8000/history/\$userId'),
   );
   
   if (response.statusCode == 200) {

@@ -137,7 +137,8 @@ if (pickedFile != null) {
 ### 4. Get Prediction History
 ```dart
 try {
-  var historyList = await apiService.getPredictionHistory();
+  // supply the current user ID to the method
+  var historyList = await apiService.getPredictionHistory(userId);
   for (var prediction in historyList) {
     print('Disease: ${prediction['disease_name']}');
     print('Date: ${prediction['date']}');

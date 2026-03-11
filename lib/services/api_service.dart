@@ -32,6 +32,7 @@ class ApiService {
   static const String _kLoginPath = '/login';
   static const String _kPredictPath = '/predict';
   static const String _kHistoryPath = '/history';
+  static const String _kDetectionsPath = '/detections';
 
   /// Field name for the uploaded image (multipart form).
   static const String IMAGE_FIELD_NAME = 'file';
@@ -154,8 +155,15 @@ class ApiService {
 
   /// Retrieve the prediction history from the backend.  Returns a raw list of
   /// maps – it is up to the caller to convert into models if desired.
-  Future<List<dynamic>> getPredictionHistory() async {
-    Response response = await _dio.get(_kHistoryPath);
+  /// Retrieve the prediction history for a specific user from the backend.
+  ///
+  /// The web API uses a path parameter, e.g. `/history/{user_id}`.  Passing the
+  /// userId here ensures we only receive that user’s records.  If you call with
+  /// a null or empty id the request will still be made to `/history/` which some
+  /// server implementations may reject.
+  Future<List<dynamic>> getPredictionHistory(String userId) async {
+    final String path = '$_kHistoryPath/$userId';
+    Response response = await _dio.get(path);
     if (response.statusCode == 200) {
       if (response.data is List) {
         return List<dynamic>.from(response.data);
@@ -171,10 +179,9 @@ class ApiService {
   ///
   /// The map should contain whatever fields your web service expects
   /// (e.g. `user_id`, `disease_name`, `confidence`, `image_url`, etc.).
-  /// This is invoked after a successful detection so the web DB stays in
-  /// sync with the mobile copy.
+  /// This posts to the `/detections` endpoint as defined in the API guide.
   Future<void> submitPrediction(Map<String, dynamic> record) async {
-    Response response = await _dio.post(_kHistoryPath, data: record);
+    Response response = await _dio.post(_kDetectionsPath, data: record);
     if (response.statusCode != 200 && response.statusCode != 201) {
       throw Exception('Failed to submit prediction: ${response.statusCode}');
     }
